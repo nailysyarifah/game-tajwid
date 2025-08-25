@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena BTQ Kelas 4 - Hukum Bacaan Tanwin</title>
+    <meta name="description" content="Game belajar interaktif Hukum Bacaan Tanwin untuk SD Kelas 4.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
+    <style>
+        /* CSS RESET & VARIBEL GLOBAL */
+        :root {
+            --color-primary: #3A7AFE; /* Biru */
+            --color-secondary: #FFB020; /* Jingga */
+            --color-success: #2EC27E; /* Hijau */
+            --color-error: #D9534F; /* Merah */
+            --color-neutral: #6E59A5; /* Ungu */
+            --color-bg: #F0F4F8; /* Latar lembut */
+            --color-card-bg: #FFFFFF;
+            --color-text: #2c3e50;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --shadow-subtle: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+            --transition-speed: 150ms;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-top: 60px; /* Jaga agar tidak tertutup header */
+        }
+
+        /* UTILITY CLASSES */
+        .text-center { text-align: center; }
+        .flex { display: flex; }
+        .justify-between { justify-content: space-between; }
+        .items-center { align-items: center; }
+        .flex-col { flex-direction: column; }
+        .gap-4 { gap: 1rem; }
+        .w-full { width: 100%; }
+        .p-4 { padding: 1rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mt-4 { margin-top: 1rem; }
+
+        /* BUTTON STYLES */
+        button, .button-like {
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease-in-out;
+            min-height: 44px; /* Target sentuh */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button:focus-visible, .button-like:focus-visible {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-card-bg);
+            box-shadow: 0 4px var(--color-neutral);
+        }
+        .btn-primary:hover:not(:disabled) {
+            background-color: #5d8cfd;
+            box-shadow: 0 2px var(--color-neutral);
+            transform: translateY(2px);
+        }
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+        
+        .btn-secondary {
+            background-color: var(--color-secondary);
+            color: var(--color-text);
+        }
+        .btn-secondary:hover:not(:disabled) {
+            background-color: #ffc254;
+        }
+
+        .btn-success {
+            background-color: var(--color-success);
+            color: var(--color-card-bg);
+        }
+
+        .btn-error {
+            background-color: var(--color-error);
+            color: var(--color-card-bg);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background-color: var(--color-card-bg);
+            box-shadow: var(--shadow-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            min-height: 60px;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            color: var(--color-primary);
+        }
+
+        .header-actions button {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            border-radius: 8px;
+            margin-left: 0.5rem;
+            min-height: 38px;
+        }
+
+        /* MAIN LAYOUT (GRID) */
+        main {
+            flex-grow: 1;
+            padding: 1rem;
+            display: grid;
+            gap: 1rem;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            grid-template-areas:
+                "progress"
+                "challenge"
+                "feedback"
+                "monster";
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+            main {
+                grid-template-areas:
+                    "progress progress"
+                    "challenge feedback"
+                    "challenge monster";
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            main {
+                grid-template-areas:
+                    "progress progress progress"
+                    "challenge feedback monster";
+                grid-template-columns: 3fr 1.5fr 1.5fr;
+            }
+            .challenge-card { grid-column: 1 / 2; }
+        }
+
+        /* CARD STYLES */
+        .game-card {
+            background-color: var(--color-card-bg);
+            border-radius: 16px;
+            box-shadow: var(--shadow-subtle);
+            padding: 1.5rem;
+        }
+
+        .progress-panel { grid-area: progress; display: flex; flex-wrap: wrap; gap: 1rem; }
+        .challenge-card { grid-area: challenge; }
+        .feedback-panel { grid-area: feedback; }
+        .monster-panel { grid-area: monster; }
+
+        /* PROGRESS PANEL */
+        .progress-item {
+            flex-grow: 1;
+            padding: 1rem;
+            border-radius: 12px;
+            background-color: #f7f7ff;
+            border: 1px solid #e0e0f0;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .xp-bar-container {
+            width: 100%;
+            background-color: #ccc;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 20px;
+            margin-top: 5px;
+        }
+        .xp-bar {
+            height: 100%;
+            background-color: var(--color-success);
+            transition: width var(--transition-speed) ease-out;
+            min-width: 0%;
+        }
+
+        /* CHALLENGE CARD */
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: #f8f8f8;
+            border-radius: 10px;
+            border: 2px dashed var(--color-primary);
+            text-align: center;
+        }
+        .arabic-text {
+            font-size: 2.2rem;
+            font-family: 'Amiri', 'Traditional Arabic', serif; /* Perlu font yang support, tapi pakai fallback emoji */
+            line-height: 1.2;
+            direction: rtl;
+            display: block;
+        }
+
+        /* TIPE SOAL: PILIHAN GANDA */
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        @media (min-width: 600px) {
+            .options-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-button {
+            background-color: #f0f0f0;
+            color: var(--color-text);
+            border: 2px solid transparent;
+            font-size: 1rem;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: left;
+            transition: all var(--transition-speed) ease-in-out;
+        }
+        .option-button:hover:not(:disabled) {
+            background-color: #e0e0e0;
+            border-color: var(--color-secondary);
+        }
+        .option-button[data-selected="true"] {
+            background-color: #d1e7dd;
+            border-color: var(--color-success);
+            font-weight: bold;
+        }
+
+        /* TIPE SOAL: ISIAN SINGKAT */
+        #short-answer-input {
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            transition: border-color var(--transition-speed);
+        }
+        #short-answer-input:focus {
+            border-color: var(--color-primary);
+            outline: none;
+        }
+
+        /* TIPE SOAL: MENCOCOKKAN */
+        .matching-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .matching-pair {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+        .matching-left, .matching-right {
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color var(--transition-speed);
+            flex-basis: 48%;
+            text-align: center;
+        }
+        .matching-left { background-color: #e6f3ff; border: 1px solid #cce5ff; }
+        .matching-right { background-color: #fff3e6; border: 1px solid #ffe5cc; }
+        .matching-left[data-selected="true"], .matching-right[data-selected="true"] {
+            background-color: #d1e7dd;
+            border: 2px solid var(--color-success);
+            font-weight: bold;
+        }
+
+        /* FEEDBACK PANEL */
+        .feedback-panel h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        .feedback-panel p {
+            font-size: 0.95rem;
+        }
+        .correct-feedback { color: var(--color-success); }
+        .incorrect-feedback { color: var(--color-error); }
+        .fact-box {
+            background-color: #fffacd;
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-secondary);
+            margin-top: 1rem;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        /* MONSTER PANEL (Level Selesai) */
+        .monster-panel {
+            text-align: center;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .monster-image { font-size: 4rem; }
+        .monster-panel h2 { color: var(--color-neutral); margin-bottom: 1rem; }
+
+        /* MODAL STYLES (Onboarding, Bantuan, Guru) */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none; /* Default hidden */
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: var(--color-card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-text);
+            min-height: 44px;
+            min-width: 44px;
+        }
+
+        /* ONBOARDING/KARAKTER SELECTION */
+        .character-selection {
+            display: flex;
+            justify-content: space-around;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .char-option {
+            background-color: #e6f0ff;
+            border: 3px solid transparent;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+        .char-option:hover {
+            background-color: #d1e5ff;
+        }
+        .char-option.selected {
+            border-color: var(--color-primary);
+            background-color: #cce0ff;
+        }
+        .char-option .char-emoji { font-size: 3rem; display: block; margin-bottom: 5px; }
+        .char-option .char-name { font-weight: bold; }
+
+        /* BANTUAN MODAL */
+        .help-section {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        .help-section:last-child {
+            border-bottom: none;
+        }
+        .help-rule-example {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 10px;
+            background-color: #fafafa;
+            padding: 8px;
+            border-radius: 8px;
+            border-left: 3px solid var(--color-secondary);
+        }
+        .help-rule-example .arabic-text { font-size: 1.5rem; }
+
+        /* LEMBAR GURU (TERSEMBUNYI) */
+        #teacher-sheet {
+            display: none;
+        }
+        .teacher-content h3 { color: var(--color-neutral); margin-top: 1rem; }
+        .stat-line { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dotted #ccc; }
+        .error-list { list-style: none; padding-left: 0; }
+        .error-list li { background-color: #ffe0e0; padding: 5px; border-radius: 4px; margin-bottom: 5px; }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.8rem;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="aria-feedback" class="sr-only" role="status" aria-live="polite"></div>
+
+    <header>
+        <h1>⚔️ Arena BTQ Kelas 4</h1>
+        <div class="header-actions">
+            <button class="btn-secondary" id="help-btn" aria-controls="help-modal" aria-label="Bantuan Materi">📚 Bantuan</button>
+            <button class="btn-secondary" id="teacher-sheet-toggle-btn" aria-controls="teacher-sheet" aria-label="Lembar Guru">🧑‍🏫 Guru</button>
+            <button class="btn-secondary" id="reset-btn" aria-label="Reset Progres">🔄 Reset</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="progress-panel">
+            <div class="game-card progress-item">
+                <p>Level</p>
+                <strong id="level-display">1 (Ikhfa)</strong>
+            </div>
+            <div class="game-card progress-item">
+                <p>XP</p>
+                <div class="xp-bar-container">
+                    <div id="xp-bar" class="xp-bar" style="width: 0%;"></div>
+                </div>
+                <small id="xp-value">0 / 100 XP</small>
+            </div>
+            <div class="game-card progress-item">
+                <p>Nyawa ❤️</p>
+                <strong id="lives-display">❤️❤️❤️</strong>
+            </div>
+            <div class="game-card progress-item">
+                <p>Kristal Energi 💎</p>
+                <strong id="crystal-display">0</strong>
+            </div>
+        </div>
+
+        <div class="game-card challenge-card">
+            <h2>Tantangan Tanwin</h2>
+            <p id="question-counter" class="mb-4">Soal 1 dari 10</p>
+            <div class="question-text" id="question-text">Pilih karakter Anda untuk memulai petualangan!</div>
+
+            <div id="answer-input-area" class="mb-4">
+                </div>
+
+            <div class="flex gap-4">
+                <button class="btn-primary w-full" id="check-answer-btn" disabled>Cek Jawaban</button>
+                <button class="btn-secondary" id="hint-btn">💡 Petunjuk (1 💎)</button>
+                <button class="btn-secondary" id="fact-btn">✨ Fakta Keren</button>
+            </div>
+        </div>
+
+        <div class="game-card feedback-panel" id="feedback-panel">
+            <h3 id="feedback-title">Siap Bertualang!</h3>
+            <p id="feedback-message">Selamat datang di Arena BTQ! Jawab soal untuk meraih XP. Gunakan Kristal Energi 💎 untuk bantuan. Jawaban yang benar akan memberikan bonus Kombo! 🚀</p>
+            <div id="common-error-box" class="fact-box" style="display:none;">
+                <p>🚨 **Kesalahan Umum!** Coba ingat: <span id="common-error-text"></span></p>
+            </div>
+            <div id="fact-box" class="fact-box" style="display:none;">
+                <p>✨ **Fakta Keren:** <span id="fact-text"></span></p>
+            </div>
+        </div>
+
+        <div class="game-card monster-panel" id="monster-panel">
+            <div class="monster-image" id="monster-emoji">❓</div>
+            <h2 id="monster-name">Menunggu...</h2>
+            <p id="monster-status">Kuasai hukum bacaan di level ini untuk melawan **Monster Soal**!</p>
+            <button class="btn-primary mt-4" id="fight-monster-btn" style="display:none;">Lawan Monster! 🥊</button>
+            <button class="btn-error mt-4" id="remedial-btn" style="display:none;">Remedial 🔄</button>
+        </div>
+
+        </main>
+
+    <footer>
+        <p>Arena BTQ v1.0 | Dibuat dengan ❤️ untuk Pendidikan. © 2024</p>
+    </footer>
+
+    <div id="onboarding-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="onboarding-title" style="display:flex;">
+        <div class="modal-content">
+            <h2 id="onboarding-title" class="text-center mb-4">Selamat Datang di Arena BTQ!</h2>
+            <p class="mb-4 text-center">Pilih **Penjelajah** Anda dan mulailah kuasai **Hukum Bacaan Tanwin**!</p>
+
+            <div class="character-selection">
+                <div class="char-option" data-char-id="Chemist" tabindex="0" role="radio" aria-checked="false">
+                    <span class="char-emoji">🧑‍🔬</span>
+                    <span class="char-name">Ahli Kimia</span>
+                </div>
+                <div class="char-option" data-char-id="Astronomer" tabindex="0" role="radio" aria-checked="false">
+                    <span class="char-emoji">🔭</span>
+                    <span class="char-name">Astronom</span>
+                </div>
+                <div class="char-option" data-char-id="Botanist" tabindex="0" role="radio" aria-checked="false">
+                    <span class="char-emoji">🌱</span>
+                    <span class="char-name">Ahli Botani</span>
+                </div>
+            </div>
+            <input type="hidden" id="selected-character">
+
+            <h3 class="mt-4 mb-2">Cara Bermain:</h3>
+            <ol>
+                <li>Jawab soal **Hukum Tanwin** di Kartu Tantangan.</li>
+                <li>Jika benar, dapatkan **XP** dan **Kristal Energi 💎**! Jawab beruntun untuk **Kombo Bonus**!</li>
+                <li>Setelah 10 soal, Anda akan melawan **Monster Soal** di Level itu! Kalahkan Monster untuk naik Level.</li>
+            </ol>
+            <p class="mt-4 text-center">Mari taklukkan Arena BTQ!</p>
+            <button class="btn-primary w-full mt-4" id="start-adventure-btn" disabled>Mulai Bertualang</button>
+        </div>
+    </div>
+
+    <div id="help-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div class="modal-content">
+            <button class="modal-close-btn" aria-label="Tutup Bantuan">&times;</button>
+            <h2 id="help-title" class="text-center mb-4">📚 Ringkasan Hukum Bacaan Tanwin (Hukum Nun Mati / Tanwin)</h2>
+
+            <div class="help-section">
+                <h3>1. Idzhar (Jelas) 🗣️</h3>
+                <p><strong>Arti:</strong> Membaca nun mati (نْ) atau tanwin (**ً**, **ٍ**, **ٌ**) dengan jelas dan terang, tanpa dengung.</p>
+                <p><strong>Huruf:</strong> Hamzah (ء), Ha' (ه), 'Ain (ع), Ghain (غ), Kha' (خ), Ha' (ح).</p>
+                <div class="help-rule-example">
+                    <span class="arabic-text">مَنْ آمَنَ</span>
+                    <small>(dibaca: Man âmana - Jelas)</small>
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h3>2. Idgham Bigunnah (Melebur dengan Dengung) 🎶</h3>
+                <p><strong>Arti:</strong> Memasukkan nun mati/tanwin ke huruf sesudahnya, disertai dengung (ghunnah) 2 harakat.</p>
+                <p><strong>Huruf:</strong> Yâ' (ي), Nûn (ن), Mîm (م), Wâw (و) - Singkatan: **Yanumû**.</p>
+                <div class="help-rule-example">
+                    <span class="arabic-text">مِنْ نُورٍ</span>
+                    <small>(dibaca: Min nûrin - Dengung)</small>
+                </div>
+            </div>
+            
+            <div class="help-section">
+                <h3>3. Idgham Bilaghunnah (Melebur tanpa Dengung) 🚫</h3>
+                <p><strong>Arti:</strong> Memasukkan nun mati/tanwin ke huruf sesudahnya, tanpa disertai dengung.</p>
+                <p><strong>Huruf:</strong> Lām (ل), Rā' (ر).</p>
+                <div class="help-rule-example">
+                    <span class="arabic-text">مِنْ لَدُنْكَ</span>
+                    <small>(dibaca: Mil ladunka - Langsung)</small>
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h3>4. Ikhfa' (Samar) 👻</h3>
+                <p><strong>Arti:</strong> Menyembunyikan/menyamarkan nun mati/tanwin, seolah-olah antara Izhar dan Idgham, disertai dengung.</p>
+                <p><strong>Huruf:</strong> Semua huruf selain huruf Idzhar, Idgham, dan Iqlab (ada 15 huruf).</p>
+                <div class="help-rule-example">
+                    <span class="arabic-text">مِنْ قَبْلُ</span>
+                    <small>(dibaca: Ming qoblu - Samar)</small>
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h3>5. Iqlab (Mengganti) 🔄</h3>
+                <p><strong>Arti:</strong> Mengganti bunyi nun mati/tanwin menjadi bunyi huruf Mim (م) dan dibaca dengung.</p>
+                <p><strong>Huruf:</strong> Bā' (ب).</p>
+                <div class="help-rule-example">
+                    <span class="arabic-text">مِنْ بَعْدِ</span>
+                    <small>(dibaca: Mim ba'di - Ganti M)</small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="teacher-sheet-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="teacher-title">
+        <div class="modal-content teacher-content">
+            <button class="modal-close-btn" aria-label="Tutup Lembar Guru">&times;</button>
+            <h2 id="teacher-title" class="text-center mb-4">🧑‍🏫 Lembar Data Siswa (Guru)</h2>
+
+            <div id="teacher-sheet">
+                <h3>Ringkasan Capaian</h3>
+                <div class="stat-line"><span>Waktu Belajar Kumulatif:</span> <strong id="stat-time">0 jam</strong></div>
+                <div class="stat-line"><span>Level Tertinggi Dicapai:</span> <strong id="stat-level">Level 1 (Ikhfa)</strong></div>
+                <div class="stat-line"><span>Akurasi Keseluruhan:</span> <strong id="stat-accuracy">0%</strong></div>
+                <div class="stat-line"><span>Kombo Tertinggi:</span> <strong id="stat-combo">0</strong></div>
+                
+                <h3 class="mt-4">Konsep yang Sering Salah (Kesalahan > 2x)</h3>
+                <ul id="frequent-errors" class="error-list">
+                    <li>Belum ada data kesalahan yang tercatat.</li>
+                </ul>
+
+                <button class="btn-secondary w-full mt-4" id="export-json-btn">⬇️ Unduh Rekap (JSON)</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        /**
+         * ARENA BTQ GAME LOGIC (IIFE)
+         * Versi: 1.0 (as_v1)
+         * Topik: Hukum Bacaan Tanwin
+         * Author: Gemini (Google)
+         */
+        (function() {
+            // --- KONSTANTA GAME ---
+            const GAME_VERSION = 'v1';
+            const STORAGE_PREFIX = 'as_v1_';
+            const XP_PER_QUESTION = 10;
+            const XP_PER_LEVEL = 100;
+            const COMBO_XP_BONUS = 5;
+            const QUESTION_SET_SIZE = 10; // Jumlah soal sebelum lawan monster (boss)
+            const MAX_LIVES = 3;
+
+            const LEVELS = [
+                { name: 'Ikhfa', monster: '👻 Hantu Samar', color: '#6E59A5', required_accuracy: 0.75, emoji: '👻' },
+                { name: 'Idzhar', monster: '👁️ Jin Jelas', color: '#FFB020', required_accuracy: 0.70, emoji: '👁️' },
+                { name: 'Idgham Bilaghunnah', monster: '🚫 Robot Tanpa Dengung', color: '#D9534F', required_accuracy: 0.75, emoji: '🚫' },
+                { name: 'Idgham Bigunnah', monster: '🎤 Diva Dengung', color: '#2EC27E', required_accuracy: 0.70, emoji: '🎤' },
+                { name: 'Iqlab', monster: '🔄 Penyihir Perubahan', color: '#3A7AFE', required_accuracy: 0.80, emoji: '🔄' }
+            ];
+
+            const CHARACTERS = {
+                'Chemist': { name: 'Ahli Kimia', emoji: '🧑‍🔬' },
+                'Astronomer': { name: 'Astronom', emoji: '🔭' },
+                'Botanist': { name: 'Ahli Botani', emoji: '🌱' }
+            };
+
+            const COMMON_ERRORS = {
+                'Ikhfa': 'Bunyi nun mati/tanwin harus **samar** dan **dengung** (ghunnah)! Jangan dibaca jelas!',
+                'Idzhar': 'Nun mati/tanwin harus dibaca **jelas** tanpa dengung. Cek huruf Idzhar (Hamzah, Ha\', \'' + 'Ain, Ghain, Kha\', Ha\')!',
+                'Idgham Bilaghunnah': 'Meleburkan bunyi ke Lam (ل) atau Ra\' (ر), **tanpa** dengung!',
+                'Idgham Bigunnah': 'Meleburkan bunyi ke Ya\', Nun, Mim, atau Waw (**Yanumû**), **disertai** dengung!',
+                'Iqlab': 'Nun mati/tanwin harus **diubah** menjadi bunyi Mim (م) sebelum huruf Ba\' (ب) dan **dengung**!'
+            };
+
+            // --- BANK SOAL MINIMAL 50 BUTIR SOAL ---
+            // Format: { type: 'pg'/'match'/'fill', topic: 'Hukum', question: 'Teks', answer: 'Kunci/Array', options: 'Array/null', hint: 'Teks', fact: 'Teks'}
+            const QUESTION_BANK = [
+                // IKFA (10 Soal) - Level 1
+                { id: 'I_1', type: 'pg', topic: 'Ikhfa', question: 'Ayat: "مِنْ شَيْءٍ" dibaca **samar** (ikhfa\') karena bertemu huruf:', answer: 'شين (Syin)', options: ['عين (Ain)', 'شين (Syin)', 'ميم (Mim)', 'لام (Lam)'], hint: 'Ikhfa memiliki 15 huruf, salah satunya adalah Syin (ش).', fact: 'Ikhfa adalah hukum tanwin yang paling banyak hurufnya! Ada 15 huruf.' },
+                { id: 'I_2', type: 'pg', topic: 'Ikhfa', question: 'Hukum bacaan pada kata "أَنْ تَنْصُرُوا" adalah...', answer: 'Ikhfa', options: ['Idzhar', 'Ikhfa', 'Iqlab', 'Idgham'], hint: 'Nun mati bertemu Ta\' (ت) termasuk Ikhfa.', fact: 'Ikhfa secara bahasa berarti menyembunyikan atau menutupi.' },
+                { id: 'I_3', type: 'fill', topic: 'Ikhfa', question: 'Huruf Ikhfa yang berada di posisi paling depan adalah Ta\' (ت), sementara yang paling belakang adalah...', answer: 'Dza (ذ)', hint: 'Huruf Ikhfa mengikuti urutan huruf hijaiyah setelah huruf Idzhar. Coba tebak huruf yang berada sebelum sin (س) atau syin (ش).', fact: 'Cara membaca Ikhfa harus disesuaikan dengan makhroj (tempat keluar) huruf setelahnya.' },
+                { id: 'I_4', type: 'pg', topic: 'Ikhfa', question: 'Mengapa "مِنْ قَبْلُ" dibaca ikhfa\': Ming qoblu?', answer: 'Nun mati bertemu Qaf (ق)', options: ['Nun mati bertemu Qaf (ق)', 'Nun mati bertemu Lam (ل)', 'Nun mati bertemu Hamzah (ء)'], hint: 'Hukum bacaan selalu tergantung pada pertemuan Nun Mati/Tanwin dengan huruf di depannya.', fact: 'Ada ulama yang membagi Ikhfa menjadi 3 tingkatan (A\'la, Ausath, Adna).' },
+                { id: 'I_5', type: 'pg', topic: 'Ikhfa', question: 'Bunyi bacaan nun mati/tanwin saat Ikhfa adalah **samar** dan **...**', answer: 'Dengung', options: ['Jelas', 'Panjang', 'Dengung', 'Pendek'], hint: 'Ikhfa dan Idgham Bigunnah sama-sama dibaca dengan ghunnah.', fact: 'Dengung (ghunnah) pada Ikhfa terjadi di antara rongga hidung dan mulut.' },
+                { id: 'I_6', type: 'pg', topic: 'Ikhfa', question: 'Manakah dari kata ini yang mengandung Ikhfa?', answer: 'كُنْتُمْ', options: ['مِنْ لَدُنْكَ', 'كُنْتُمْ', 'أَنْعَمْتَ', 'فَمَنْ يَعْمَلْ'], hint: 'Huruf Kaf (ك) termasuk huruf Ikhfa.', fact: 'Ikhfa disebut juga "nun mati/tanwin yang disamarkan".' },
+                { id: 'I_7', type: 'fill', topic: 'Ikhfa', question: 'Tanwin "فَجَعَلْنَا عَالِيَهَا سَافِلَهَا" dibaca ikhfa\' karena tanwin bertemu huruf **...** (satu huruf hijaiyah)', answer: 'Sin (س)', hint: 'Perhatikan huruf setelah tanwin kasrain (ٍ) di kata "عَالِيَهَا".', fact: 'Setiap hukum tajwid bertujuan agar kita membaca Al-Qur\'an sesuai dengan yang diajarkan Nabi Muhammad SAW.' },
+                { id: 'I_8', type: 'pg', topic: 'Ikhfa', question: 'Contoh Ikhfa yang paling tebal (tafkhim) adalah ketika nun mati bertemu...', answer: 'ط (Tho)', options: ['ت (Ta)', 'ز (Zai)', 'ط (Tho)'], hint: 'Huruf isti\'la (huruf tebal) membuat Ikhfa dibaca tebal juga.', fact: 'Kualitas dengung ikhfa dipengaruhi oleh huruf yang mengikutinya; tebal jika hurufnya tebal.' },
+                { id: 'I_9', type: 'match', topic: 'Ikhfa', question: 'Cocokkan huruf Ikhfa dengan pengucapannya yang benar (Bunyi samar):', answer: { 'ص (Shad)': 'Sa-mar Sh', 'ط (Tho)': 'Sa-mar Th', 'ق (Qaf)': 'Sa-mar Q' }, options: ['ص (Shad)', 'ط (Tho)', 'ق (Qaf)'], hint: 'Cari padanan yang benar antara huruf dan bunyi samar yang dihasilkannya.', fact: 'Hukum Ikhfa terjadi baik dalam satu kata maupun dua kata.' },
+                { id: 'I_10', type: 'fill', topic: 'Ikhfa', question: 'Ikhfa terjadi ketika Nun mati atau Tanwin bertemu dengan salah satu dari **...** huruf Ikhfa.', answer: '15', hint: 'Angka ini adalah jumlah total huruf Ikhfa.', fact: 'Jarak antara nun mati/tanwin dengan huruf Ikhfa tidak terlalu dekat dan tidak terlalu jauh.' },
+                
+                // IDZHAR (10 Soal) - Level 2
+                { id: 'IZ_1', type: 'pg', topic: 'Idzhar', question: 'Yang BUKAN huruf Idzhar adalah:', answer: 'م (Mim)', options: ['ه (Ha\')', 'ء (Hamzah)', 'م (Mim)', 'خ (Kha\')'], hint: 'Huruf Idzhar adalah huruf-huruf Halqi (tenggorokan).', fact: 'Idzhar adalah hukum yang paling mudah karena dibaca terang dan jelas.' },
+                { id: 'IZ_2', type: 'pg', topic: 'Idzhar', question: 'Idzhar Halqi (tenggorokan) artinya nun mati/tanwin dibaca...', answer: 'Jelas tanpa dengung', options: ['Samar dengan dengung', 'Jelas tanpa dengung', 'Melebur dengan dengung', 'Diubah menjadi Mim'], hint: 'Idzhar berarti jelas.', fact: 'Hukum Idzhar berlaku pada Nun Mati dan Tanwin.' },
+                { id: 'IZ_3', type: 'fill', topic: 'Idzhar', question: 'Ayat "وَمَنْ عَمِلَ" dibaca Idzhar karena nun mati bertemu huruf **...** (satu huruf hijaiyah)', answer: 'Ain (ع)', hint: 'Perhatikan huruf setelah nun mati (نْ).', fact: 'Huruf Idzhar Halqi terletak di tiga bagian tenggorokan: pangkal, tengah, dan ujung.' },
+                { id: 'IZ_4', type: 'pg', topic: 'Idzhar', question: 'Manakah dari kata ini yang mengandung Idzhar?', answer: 'مِنْ خَيْرٍ', options: ['عَلِيمٌ حَكِيمٌ', 'مِنْ خَيْرٍ', 'مِنْ وَلِيٍّ'], hint: 'Huruf Kha\' (خ) termasuk huruf Idzhar.', fact: 'Idzhar Halqi termasuk hukum yang wajib dikuasai karena kesalahan pengucapan dapat merubah makna.' },
+                { id: 'IZ_5', type: 'match', topic: 'Idzhar', question: 'Cocokkan huruf Idzhar dengan tempat keluarnya (Makhroj):', answer: { 'ه (Ha\')': 'Pangkal Tenggorokan', 'ع (Ain)': 'Tengah Tenggorokan', 'ح (Ha)': 'Tengah Tenggorokan' }, options: ['ه (Ha\')', 'ع (Ain)', 'ح (Ha)'], hint: 'Ada 6 huruf Idzhar yang dibagi menjadi 3 tempat: pangkal, tengah, dan ujung tenggorokan.', fact: 'Hamzah (ء) dan Ha\' (ه) dari pangkal; \'' + 'Ain (ع) dan Ha (ح) dari tengah; Ghain (غ) dan Kha\' (خ) dari ujung tenggorokan.' },
+                { id: 'IZ_6', type: 'pg', topic: 'Idzhar', question: 'Pada ayat "سَلَامٌ هِيَ", tanwin dibaca jelas karena bertemu huruf:', answer: 'ه (Ha\')', options: ['س (Sin)', 'ه (Ha\')', 'م (Mim)', 'ل (Lam)'], hint: 'Huruf Ha\' (ه) adalah salah satu huruf tenggorokan.', fact: 'Tanwin yang bertemu huruf Idzhar dibaca seperti nun sukun (نْ).' },
+                { id: 'IZ_7', type: 'fill', topic: 'Idzhar', question: 'Jumlah huruf Idzhar Halqi adalah **...**', answer: '6', hint: 'Hitung total huruf Idzhar (Hamzah, Ha\', \'' + 'Ain, Ghain, Kha\', Ha).', fact: 'Idzhar Halqi adalah nama lengkap untuk hukum Idzhar dalam konteks nun mati/tanwin.' },
+                { id: 'IZ_8', type: 'pg', topic: 'Idzhar', question: 'Kesalahan umum dalam membaca Idzhar adalah...', answer: 'Membacanya sambil berdengung', options: ['Membacanya terlalu panjang', 'Membacanya sambil berdengung', 'Membacanya terlalu pendek'], hint: 'Idzhar harus dibaca **tanpa** ghunnah (dengung).', fact: 'Waktu membaca Idzhar sangat singkat, tidak boleh ditahan-tahan.' },
+                { id: 'IZ_9', type: 'pg', topic: 'Idzhar', question: 'Jika nun mati bertemu huruf Idzhar, maka pembacaannya harus **...**', answer: 'Lurus dan tegas', options: ['Lurus dan tegas', 'Melengkung dan lembut', 'Menggantung dan samar'], hint: 'Ingat arti Idzhar: Jelas.', fact: 'Jika nun mati berada di tengah kata dan bertemu huruf Idzhar, hukumnya tetap Idzhar, misalnya: يَنْهَوْنَ.' },
+                { id: 'IZ_10', type: 'fill', topic: 'Idzhar', question: 'Nun mati bertemu ' + 'Ain (ع) disebut hukum bacaan **...**', answer: 'Idzhar', hint: 'Huruf ' + 'Ain adalah huruf Idzhar.', fact: 'Latihan pengucapan huruf Halqi sangat penting untuk menguasai Idzhar.' },
+
+                // IDGHAM BILAGHUNNAH (10 Soal) - Level 3
+                { id: 'ILB_1', type: 'pg', topic: 'Idgham Bilaghunnah', question: 'Hukum Idgham Bilaghunnah terjadi saat nun mati/tanwin bertemu huruf:', answer: 'Lam (ل) dan Ra\' (ر)', options: ['Ya\' (ي) dan Waw (و)', 'Lam (ل) dan Ra\' (ر)', 'Ba\' (ب) dan Mim (م)'], hint: 'Idgham Bilaghunnah hanya memiliki 2 huruf.', fact: 'Bilaghunnah berarti "tanpa dengung".' },
+                { id: 'ILB_2', type: 'pg', topic: 'Idgham Bilaghunnah', question: 'Kata "مِنْ لَدُنْكَ" dibaca:', answer: 'Mil ladunka', options: ['Min ladunka', 'Mil ladunka', 'Mim ladunka'], hint: 'Nun mati dilebur ke Lam, tidak ada dengung.', fact: 'Huruf Lam (ل) dan Ra\' (ر) adalah huruf Idgham yang paling kuat peleburannya.' },
+                { id: 'ILB_3', type: 'fill', topic: 'Idgham Bilaghunnah', question: 'Ayat "غَفُورٌ رَحِيمٌ" dibaca Idgham Bilaghunnah karena tanwin bertemu huruf **...** (satu huruf hijaiyah)', answer: 'Ra\' (ر)', hint: 'Ra\' (ر) adalah salah satu dari dua huruf Idgham Bilaghunnah.', fact: 'Meskipun dilebur, huruf Ra\' (ر) kadang dibaca tebal (tafkhim) tergantung harokatnya.' },
+                { id: 'ILB_4', type: 'pg', topic: 'Idgham Bilaghunnah', question: 'Manakah dari kata ini yang dibaca **tanpa** dengung?', answer: 'مِنْ رَبِّهِمْ', options: ['مِنْ نِعْمَةٍ', 'مِنْ رَبِّهِمْ', 'عَمَلٌ مُّؤَيَّدٌ'], hint: 'Cari yang bertemu Lam (ل) atau Ra\' (ر).', fact: 'Peleburan (Idgham) pada Lam dan Ra\' adalah peleburan yang sempurna (Idgham Kamil).' },
+                { id: 'ILB_5', type: 'match', topic: 'Idgham Bilaghunnah', question: 'Cocokkan contoh ayat dengan hukumnya:', answer: { 'مِنْ رَبِّهِمْ': 'Ra\' (ر)', 'وَيْلٌ لِّلْمُطَفِّفِينَ': 'Lam (ل)' }, options: ['مِنْ رَبِّهِمْ', 'وَيْلٌ لِّلْمُطَفِّفِينَ'], hint: 'Ra\' dan Lam adalah huruf-huruf ini.', fact: 'Idgham Bilaghunnah termasuk Idgham Kamil (peleburan sempurna) karena menghilangkan Nun Mati/Tanwin secara total.' },
+                { id: 'ILB_6', type: 'pg', topic: 'Idgham Bilaghunnah', question: 'Jika tanwin bertemu Lam (ل), maka bunyi **n** pada tanwin...', answer: 'Dilebur sempurna', options: ['Dilebur sempurna', 'Dipertahankan sambil dengung', 'Diubah menjadi Mim'], hint: 'Idgham berarti dilebur.', fact: 'Hanya ada 4 tempat di Al-Qur\'an yang bunyinya tidak Idgham walaupun bertemu huruf Idgham. Itu disebut Idzhar Mutlaq.' },
+                { id: 'ILB_7', type: 'fill', topic: 'Idgham Bilaghunnah', question: 'Perbedaan utama Idgham Bilaghunnah dengan Idgham Bigunnah adalah tidak adanya **...**', answer: 'Dengung', hint: 'Ghunnah artinya dengung.', fact: 'Ra\' pada Idgham Bilaghunnah umumnya dibaca tebal karena nun mati/tanwin tidak memiliki harokat.' },
+                { id: 'ILB_8', type: 'pg', topic: 'Idgham Bilaghunnah', question: 'Di bawah ini yang merupakan contoh Idgham Bilaghunnah adalah:', answer: 'هُدًى لِّلْمُتَّقِينَ', options: ['هُدًى لِّلْمُتَّقِينَ', 'مَالٌ وَبَنُونَ', 'كُلٌّ آمَنَ'], hint: 'Cari yang dilebur tanpa dengung.', fact: 'Jika nun sukun dan huruf Lam/Ra\' berada dalam satu kata, maka hukumnya bukan Idgham Bilaghunnah, melainkan Idzhar Mutlak.' },
+                { id: 'ILB_9', type: 'pg', topic: 'Idgham Bilaghunnah', question: 'Jumlah total huruf untuk hukum Idgham Bilaghunnah adalah...', answer: '2', options: ['2', '4', '6', '15'], hint: 'Ingat Lam (ل) dan Ra\' (ر).', fact: 'Makhraj huruf Lam (ل) dan Ra\' (ر) adalah ujung lidah, yang memungkinkan terjadinya peleburan sempurna.' },
+                { id: 'ILB_10', type: 'fill', topic: 'Idgham Bilaghunnah', question: 'Idgham artinya **...**', answer: 'Melebur', hint: 'Ini adalah arti dasar dari Idgham.', fact: 'Idgham termasuk hukum Nun Mati/Tanwin yang paling sering muncul di Mushaf.' },
+
+                // IDGHAM BIGUNNAH (10 Soal) - Level 4
+                { id: 'IGB_1', type: 'pg', topic: 'Idgham Bigunnah', question: 'Huruf-huruf Idgham Bigunnah disingkat menjadi kata:', answer: 'Yanumû (ينمو)', options: ['Yanumû (ينمو)', 'Halkiyyun', 'Bila ghunnah'], hint: 'Yanumû berarti: Ya\' (ي), Nun (ن), Mim (م), Waw (و).', fact: 'Bigunnah berarti "dengan dengung".' },
+                { id: 'IGB_2', type: 'pg', topic: 'Idgham Bigunnah', question: 'Pada Idgham Bigunnah, nun mati/tanwin dilebur **disertai**...', answer: 'Dengung 2 harakat', options: ['Bacaan jelas', 'Dengung 2 harakat', 'Diubah ke huruf Ba\'', 'Melebur tanpa dengung'], hint: 'Bi-ghunnah = dengan dengung.', fact: 'Ghunnah dibaca sekitar 2 harakat (panjang 2 ketukan).' },
+                { id: 'IGB_3', type: 'fill', topic: 'Idgham Bigunnah', question: 'Ayat "خَيْرًا يَرَاهُ" dibaca Idgham Bigunnah karena tanwin bertemu huruf **...** (satu huruf hijaiyah)', answer: 'Ya\' (ي)', hint: 'Ya\' (ي) adalah salah satu huruf dalam kata Yanu-mû.', fact: 'Jika nun mati bertemu Ya\' (ي) dalam satu kata, hukumnya menjadi Idzhar Mutlak, contohnya: دُنْيَا.' },
+                { id: 'IGB_4', type: 'pg', topic: 'Idgham Bigunnah', question: 'Yang BUKAN contoh Idgham Bigunnah adalah:', answer: 'مِنْ رَبِّهِمْ', options: ['مِنْ نِعْمَةٍ', 'مِنْ وَلِيٍّ', 'مِنْ رَبِّهِمْ'], hint: 'Cari yang tidak bertemu Ya\', Nun, Mim, atau Waw.', fact: 'Jika Nun mati bertemu Mim (م) maka dinamakan Idgham Mitslain Ma\'al Ghunnah.' },
+                { id: 'IGB_5', type: 'match', topic: 'Idgham Bigunnah', question: 'Cocokkan huruf Idgham Bigunnah dengan contohnya:', answer: { 'ن (Nun)': 'مِنْ نِعْمَةٍ', 'و (Waw)': 'مَالٌ وَبَنُونَ' }, options: ['ن (Nun)', 'و (Waw)'], hint: 'Perhatikan huruf kedua dalam pasangan tersebut.', fact: 'Idgham Bigunnah dan Ikhfa adalah dua hukum bacaan yang selalu diikuti dengan dengung.' },
+                { id: 'IGB_6', type: 'pg', topic: 'Idgham Bigunnah', question: 'Jika tanwin bertemu huruf Nun (ن), maka peleburannya disebut Idgham:', answer: 'Kamil (Sempurna)', options: ['Kamil (Sempurna)', 'Naqis (Tidak Sempurna)', 'Mutlaq'], hint: 'Huruf Nun (ن) dan Mim (م) mengalami peleburan sempurna (Kamil) dengan dengung.', fact: 'Peleburan pada Ya\' (ي) dan Waw (و) disebut Idgham Naqis (tidak sempurna) karena masih menyisakan sifat ghunnah.' },
+                { id: 'IGB_7', type: 'fill', topic: 'Idgham Bigunnah', question: 'Jika nun mati bertemu Waw (و) maka dibaca **...** harakat.', answer: '2', hint: 'Waktu dengung (ghunnah) adalah 2 harakat.', fact: 'Idgham Bigunnah sering disebut Idgham Naqis (tidak sempurna) karena masih menyisakan sifat ghunnah dari nun mati/tanwin.' },
+                { id: 'IGB_8', type: 'pg', topic: 'Idgham Bigunnah', question: 'Dibanding Idzhar, Idgham Bigunnah lebih **...** karena ada dengung.', answer: 'Lama', options: ['Cepat', 'Lama', 'Samar'], hint: 'Dengung memerlukan penahanan suara (tempo).', fact: 'Idgham Bigunnah tidak terjadi dalam satu kata.' },
+                { id: 'IGB_9', type: 'pg', topic: 'Idgham Bigunnah', question: 'Bunyi tanwin pada "قَوْمٌ وَاحِدٌ" melebur ke Waw (و) menjadi **...**', answer: 'Qowmuw-waahidun', options: ['Qowmun waahidun', 'Qowmuw-waahidun', 'Qowmum-baahidun'], hint: 'Nun mati/tanwin bertemu Waw, dilebur dengan dengung.', fact: 'Pada Idgham Bigunnah, bibir tidak boleh terlalu jauh membuka, agar dengungnya maksimal.' },
+                { id: 'IGB_10', type: 'fill', topic: 'Idgham Bigunnah', question: 'Jumlah huruf Idgham Bigunnah adalah **...**', answer: '4', hint: 'Ingat kata singkatan Yanumû.', fact: 'Idgham Bigunnah selalu terjadi antara dua kata.' },
+
+                // IQLAB (10 Soal) - Level 5
+                { id: 'IQ_1', type: 'pg', topic: 'Iqlab', question: 'Huruf Iqlab hanya ada satu, yaitu:', answer: 'ب (Ba\')', options: ['ل (Lam)', 'م (Mim)', 'ب (Ba\')'], hint: 'Huruf Iqlab adalah huruf yang bunyinya sangat mudah.', fact: 'Iqlab berarti "mengganti atau membalik".' },
+                { id: 'IQ_2', type: 'pg', topic: 'Iqlab', question: 'Pada hukum Iqlab, bunyi nun mati/tanwin diubah menjadi:', answer: 'Mim (م)', options: ['Alif (ا)', 'Waw (و)', 'Mim (م)'], hint: 'Perubahan inilah yang disebut Iqlab (mengganti).', fact: 'Iqlab adalah hukum yang paling unik karena mengubah huruf menjadi huruf lain.' },
+                { id: 'IQ_3', type: 'fill', topic: 'Iqlab', question: 'Ayat "مِنْ بَعْدِ" dibaca Iqlab karena nun mati bertemu huruf **...** (satu huruf hijaiyah)', answer: 'Ba\' (ب)', hint: 'Ba\' (ب) adalah satu-satunya huruf Iqlab.', fact: 'Dalam mushaf, biasanya ada huruf Mim kecil (م) di atas Nun Mati atau Tanwin untuk menandai Iqlab.' },
+                { id: 'IQ_4', type: 'pg', topic: 'Iqlab', question: 'Bunyi "مِنْ بَعْدِ" yang benar adalah...', answer: 'Mim ba’di', options: ['Min ba’di', 'Mil ba’di', 'Mim ba’di'], hint: 'Ingat, Nun mati/tanwin berubah menjadi Mim.', fact: 'Pengucapan Iqlab harus disertai dengung 2 harakat dengan bibir sedikit tertutup.' },
+                { id: 'IQ_5', type: 'match', topic: 'Iqlab', question: 'Cocokkan hukum bacaan dengan jumlah hurufnya:', answer: { 'Iqlab': '1', 'Idzhar': '6' }, options: ['Iqlab', 'Idzhar'], hint: 'Iqlab hanya punya 1 huruf, Idzhar ada 6 huruf.', fact: 'Jika Ikhfa (15 huruf), Idgham (6 huruf), Idzhar (6 huruf), dan Iqlab (1 huruf) digabungkan, totalnya ada 28 huruf hijaiyah.' },
+                { id: 'IQ_6', type: 'pg', topic: 'Iqlab', question: 'Tujuan utama Iqlab adalah untuk mempermudah bacaan, karena sulit mengucapkan Nun Mati bertemu...', answer: 'Ba\'', options: ['Nun', 'Ba\'', 'Lam'], hint: 'Nun mati dan Ba\' memiliki makhraj yang jauh berbeda.', fact: 'Iqlab terjadi baik dalam satu kata (contoh: لَيُنْبَذَنَّ) maupun dua kata (contoh: مِنْ بَعْدِ).' },
+                { id: 'IQ_7', type: 'fill', topic: 'Iqlab', question: 'Iqlab harus dibaca dengan **dengung** selama **...** harakat.', answer: '2', hint: 'Semua bacaan yang mengandung ghunnah (dengung) dibaca 2 harakat.', fact: 'Dengung pada Iqlab harus dilakukan dengan ' + 'ikhtilas (penyembunyian) suara Nun ke Mim.' },
+                { id: 'IQ_8', type: 'pg', topic: 'Iqlab', question: 'Pada ayat "سَمِيعٌ بَصِيرٌ", tanwin diubah bunyinya menjadi:', answer: 'Mim (م)', options: ['Nun (ن)', 'Mim (م)', 'Dammah (ٌ)'], hint: 'Tanwin bertemu Ba\' (ب), maka hukumnya Iqlab.', fact: 'Iqlab termasuk hukum yang paling jarang ditemukan dalam Al-Qur\'an.' },
+                { id: 'IQ_9', type: 'pg', topic: 'Iqlab', question: 'Manakah dari kata berikut yang termasuk Iqlab?', answer: 'أَنْبِئُونِي', options: ['أَنْعَمْتَ', 'أَنْبِئُونِي', 'مِنْ دُونِ'], hint: 'Cari Nun Mati bertemu Ba\' (ب) dalam satu kata.', fact: 'Makhraj huruf Ba\' (ب) adalah bibir (syafatain), sama dengan Mim (م), sehingga perubahan bunyi menjadi logis.' },
+                { id: 'IQ_10', type: 'fill', topic: 'Iqlab', question: 'Iqlab adalah hukum nun mati/tanwin yang paling **...** (jumlah hurufnya).', answer: 'Sedikit', hint: 'Hanya ada 1 huruf.', fact: 'Huruf Ba\' (ب) adalah satu-satunya huruf yang makhrajnya sama dengan Mim (م) sehingga terjadi pergantian bunyi.' },
+
+                // SOAL CAMPURAN (20 SOAL TAMBAHAN UNTUK REMEDIAL DAN LAWAN MONSTER)
+                // Total sudah 50 soal (10x5). Tambahkan 20 soal campuran.
+                { id: 'C_1', type: 'pg', topic: 'Campuran', question: 'Ayat "أَنْعَمْتَ" adalah contoh hukum:', answer: 'Idzhar', options: ['Idgham', 'Idzhar', 'Iqlab', 'Ikhfa'], hint: 'Nun mati bertemu ' + 'Ain (ع).', fact: 'Idzhar dapat terjadi dalam satu kata.' },
+                { id: 'C_2', type: 'pg', topic: 'Campuran', question: 'Hukum bacaan pada "مِنْ وَرَاءِ" adalah:', answer: 'Idgham Bigunnah', options: ['Idzhar', 'Iqlab', 'Idgham Bigunnah', 'Ikhfa'], hint: 'Nun mati bertemu Waw (و).', fact: 'Waw (و) adalah huruf Idgham Naqis.' },
+                { id: 'C_3', type: 'fill', topic: 'Campuran', question: 'Tanwin pada "سَمِيعٌ عَلِيمٌ" bertemu huruf **...** (hukum Idzhar)', answer: 'Ain (ع)', hint: 'Perhatikan huruf setelah tanwin.', fact: 'Tanwin dammah bertemu ' + 'Ain.' },
+                { id: 'C_4', type: 'pg', topic: 'Campuran', question: 'Bunyi nun mati menjadi Mim pada:', answer: 'Iqlab', options: ['Idzhar', 'Idgham Bilaghunnah', 'Iqlab'], hint: 'Perubahan bunyi terjadi hanya pada 1 hukum.', fact: 'Iqlab adalah satu-satunya hukum yang bunyinya berubah total.' },
+                { id: 'C_5', type: 'pg', topic: 'Campuran', question: 'Hukum yang terjadi pada kata "مِنْ سِجِّيلٍ" adalah:', answer: 'Ikhfa', options: ['Idzhar', 'Ikhfa', 'Idgham Bilaghunnah'], hint: 'Nun mati bertemu Sin (س).', fact: 'Sin (س) adalah salah satu dari 15 huruf Ikhfa.' },
+                { id: 'C_6', type: 'pg', topic: 'Campuran', question: 'Manakah yang harus dibaca tanpa dengung (ghunnah)?', answer: 'مِنْ لَدُنْكَ', options: ['مِنْ نُورٍ', 'مِنْ لَدُنْكَ', 'أَنْ تَنْصُرُوا'], hint: 'Cari Idgham Bilaghunnah atau Idzhar.', fact: 'Idgham Bilaghunnah adalah peleburan sempurna tanpa ghunnah.' },
+                { id: 'C_7', type: 'pg', topic: 'Campuran', question: 'Hukum yang terjadi pada "كُلٌّ آمَنَ" (tanwin bertemu Hamzah) adalah:', answer: 'Idzhar', options: ['Ikhfa', 'Idgham Bigunnah', 'Idzhar'], hint: 'Hamzah (ء) adalah huruf Idzhar.', fact: 'Idzhar terjadi pada Hamzah dan Ha\', di pangkal tenggorokan.' },
+                { id: 'C_8', type: 'fill', topic: 'Campuran', question: 'Hukum bacaan yang memiliki 4 huruf saja (Y-N-M-W) adalah **...**', answer: 'Idgham Bigunnah', hint: 'Ini adalah Idgham yang **dengan** dengung.', fact: 'Total 4 huruf Idgham Bigunnah.' },
+                { id: 'C_9', type: 'pg', topic: 'Campuran', question: 'Nun mati bertemu Ba\' (ب) di kata "يُنْبِذُونَ" hukumnya:', answer: 'Iqlab', options: ['Idgham', 'Ikhfa', 'Iqlab'], hint: 'Ba\' (ب) adalah huruf Iqlab.', fact: 'Iqlab dapat terjadi dalam satu kata, seperti pada contoh ini.' },
+                { id: 'C_10', type: 'pg', topic: 'Campuran', question: 'Mengapa "مِنْ عَلَقٍ" dibaca jelas?', answer: 'Nun mati bertemu ' + 'Ain (ع)', options: ['Nun mati bertemu Lam (ل)', 'Nun mati bertemu ' + 'Ain (ع)', 'Nun mati bertemu Qaf (ق)'], hint: 'Huruf ' + 'Ain (ع) termasuk Idzhar Halqi.', fact: 'Idzhar Halqi adalah hukum yang bunyinya harus jelas.' },
+                { id: 'C_11', type: 'fill', topic: 'Campuran', question: 'Idgham Bilaghunnah terjadi saat nun mati/tanwin bertemu huruf Lam (ل) atau **...** (satu huruf hijaiyah)', answer: 'Ra\' (ر)', hint: 'Hanya ada 2 huruf untuk Idgham Bilaghunnah.', fact: 'Ra\' pada Idgham Bilaghunnah akan menjadi tebal (tafkhim) jika didahului fathah atau dammah.' },
+                { id: 'C_12', type: 'pg', topic: 'Campuran', question: 'Hukum yang mengandung dengung (ghunnah) adalah (kecuali):', answer: 'Idzhar', options: ['Ikhfa', 'Idgham Bigunnah', 'Iqlab', 'Idzhar'], hint: 'Idzhar harus dibaca tanpa ghunnah.', fact: 'Ghunnah terjadi pada 3 dari 5 hukum Nun Mati/Tanwin.' },
+                { id: 'C_13', type: 'pg', topic: 'Campuran', question: 'Bunyi tanwin pada "قَوْمٍ تَعْمَلُونَ" adalah:', answer: 'Ikhfa', options: ['Idzhar', 'Iqlab', 'Ikhfa'], hint: 'Tanwin bertemu Ta\' (ت).', fact: 'Ta\' (ت) adalah huruf Ikhfa, dibaca samar.' },
+                { id: 'C_14', type: 'fill', topic: 'Campuran', question: 'Hukum bacaan nun mati/tanwin yang paling jarang ditemukan adalah **...**', answer: 'Iqlab', hint: 'Ini adalah hukum yang hanya memiliki 1 huruf.', fact: 'Iqlab hanya terjadi ketika Nun mati/Tanwin bertemu Ba\' (ب).' },
+                { id: 'C_15', type: 'pg', topic: 'Campuran', question: 'Pilih yang termasuk Idgham Bigunnah:', answer: 'فِي جَنَّاتٍ نَّعِيمٍ', options: ['مِنْ لَدُنْكَ', 'فِي جَنَّاتٍ نَّعِيمٍ', 'عَذَابٌ أَلِيمٌ'], hint: 'Cari Nun mati/Tanwin bertemu Y-N-M-W.', fact: 'Tanwin bertemu Nun (ن) adalah Idgham Kamil Bigunnah.' },
+                { id: 'C_16', type: 'pg', topic: 'Campuran', question: 'Ayat "فَصَلِّ لِرَبِّكَ وَانْحَرْ" memiliki hukum:', answer: 'Idzhar', options: ['Ikhfa', 'Idgham Bilaghunnah', 'Idzhar'], hint: 'Nun mati bertemu Ha\' (ح).', fact: 'Ha\' (ح) adalah salah satu huruf Halqi (tenggorokan).' },
+                { id: 'C_17', type: 'fill', topic: 'Campuran', question: 'Hukum yang terjadi pada "مِنْ مَالٍ" (Nun mati bertemu Mim) adalah Idgham Bigunnah dan termasuk Idgham **...** (Kamil/Naqis)', answer: 'Kamil', hint: 'Nun dan Mim adalah huruf-huruf peleburan sempurna (Kamil).', fact: 'Peleburan sempurna menghilangkan Nun mati/Tanwin seutuhnya.' },
+                { id: 'C_18', type: 'pg', topic: 'Campuran', question: 'Manakah yang termasuk Iqlab?', answer: 'لَنَسْفَعًا بِالنَّاصِيَةِ', options: ['فَمَنْ يَعْمَلْ', 'بِجُزْءٍ لِّمَا', 'لَنَسْفَعًا بِالنَّاصِيَةِ'], hint: 'Cari Tanwin bertemu Ba\' (ب).', fact: 'Tanwin bertemu Ba\' adalah Iqlab, ditandai dengan Mim kecil.' },
+                { id: 'C_19', type: 'pg', topic: 'Campuran', question: 'Idgham Naqis (tidak sempurna) terjadi pada huruf:', answer: 'Waw (و) dan Ya\' (ي)', options: ['Lam (ل) dan Ra\' (ر)', 'Waw (و) dan Ya\' (ي)', 'Nun (ن) dan Mim (م)'], hint: 'Naqis karena masih menyisakan sifat dengung.', fact: 'Idgham Naqis terjadi karena peleburan yang tidak menghilangkan sifat ghunnah.' },
+                { id: 'C_20', type: 'fill', topic: 'Campuran', question: 'Jumlah total huruf untuk Ikhfa adalah **...**', answer: '15', hint: 'Ini adalah hukum dengan huruf paling banyak.', fact: '15 huruf Ikhfa adalah huruf sisa setelah 13 huruf lainnya.' }
+
+            ];
+
+            // --- STATE GLOBAL GAME ---
+            let gameState = {
+                profile: {
+                    characterId: null,
+                    characterName: '',
+                    totalXP: 0,
+                    currentLevel: 0, // Index 0 = Level 1 (Ikhfa)
+                    crystals: 0,
+                    lives: MAX_LIVES,
+                    currentCombo: 0,
+                },
+                progress: {
+                    currentQuestionIndex: 0,
+                    questionQueue: [],
+                    isBossFight: false,
+                    totalCorrect: 0,
+                    totalAnswered: 0,
+                    errorLog: {}, // { 'Ikhfa': 3, 'Idzhar': 1, ... }
+                    startTime: Date.now(),
+                    lastActive: Date.now(),
+                }
+            };
+            let currentQuestion = null;
+            let currentAnswer = null; // Untuk menyimpan jawaban sementara (matching/pg)
+
+            // --- ELEMEN DOM ---
+            const DOM = {
+                // Modals
+                onboardingModal: document.getElementById('onboarding-modal'),
+                helpModal: document.getElementById('help-modal'),
+                teacherSheetModal: document.getElementById('teacher-sheet-modal'),
+                // Display
+                levelDisplay: document.getElementById('level-display'),
+                xpBar: document.getElementById('xp-bar'),
+                xpValue: document.getElementById('xp-value'),
+                livesDisplay: document.getElementById('lives-display'),
+                crystalDisplay: document.getElementById('crystal-display'),
+                questionCounter: document.getElementById('question-counter'),
+                questionText: document.getElementById('question-text'),
+                answerInputArea: document.getElementById('answer-input-area'),
+                feedbackTitle: document.getElementById('feedback-title'),
+                feedbackMessage: document.getElementById('feedback-message'),
+                commonErrorBox: document.getElementById('common-error-box'),
+                commonErrorText: document.getElementById('common-error-text'),
+                factBox: document.getElementById('fact-box'),
+                factText: document.getElementById('fact-text'),
+                // Buttons
+                startBtn: document.getElementById('start-adventure-btn'),
+                checkBtn: document.getElementById('check-answer-btn'),
+                hintBtn: document.getElementById('hint-btn'),
+                factBtn: document.getElementById('fact-btn'),
+                helpBtn: document.getElementById('help-btn'),
+                resetBtn: document.getElementById('reset-btn'),
+                fightMonsterBtn: document.getElementById('fight-monster-btn'),
+                remedialBtn: document.getElementById('remedial-btn'),
+                teacherSheetToggleBtn: document.getElementById('teacher-sheet-toggle-btn'),
+                // Panels
+                monsterPanel: document.getElementById('monster-panel'),
+                monsterEmoji: document.getElementById('monster-emoji'),
+                monsterName: document.getElementById('monster-name'),
+                monsterStatus: document.getElementById('monster-status'),
+                // Teacher Sheet
+                statTime: document.getElementById('stat-time'),
+                statLevel: document.getElementById('stat-level'),
+                statAccuracy: document.getElementById('stat-accuracy'),
+                statCombo: document.getElementById('stat-combo'),
+                frequentErrors: document.getElementById('frequent-errors'),
+                exportJsonBtn: document.getElementById('export-json-btn')
+            };
+
+            // --- FUNGSI UTAMA GAME ---
+
+            /** Memuat atau menginisialisasi state game. */
+            function loadState() {
+                const savedProfile = localStorage.getItem(STORAGE_PREFIX + 'profile');
+                const savedProgress = localStorage.getItem(STORAGE_PREFIX + 'progress');
+
+                if (savedProfile && savedProgress) {
+                    gameState.profile = JSON.parse(savedProfile);
+                    gameState.progress = JSON.parse(savedProgress);
+                    // Update start time to calculate total time based on last active
+                    const lastActiveTime = new Date(gameState.progress.lastActive).getTime();
+                    const now = Date.now();
+                    gameState.progress.startTime += (now - lastActiveTime); // Menambahkan waktu tidak aktif ke total waktu belajar
+                    
+                    // Jika sudah memilih karakter, lewati onboarding
+                    if (gameState.profile.characterId) {
+                        DOM.onboardingModal.style.display = 'none';
+                        renderGameUI();
+                        prepareLevel(gameState.profile.currentLevel);
+                        return true;
+                    }
+                }
+                // Jika tidak ada state, tampilkan onboarding
+                DOM.onboardingModal.style.display = 'flex';
+                return false;
+            }
+
+            /** Menyimpan state game saat ini ke localStorage. */
+            function saveState() {
+                gameState.progress.lastActive = Date.now();
+                localStorage.setItem(STORAGE_PREFIX + 'profile', JSON.stringify(gameState.profile));
+                localStorage.setItem(STORAGE_PREFIX + 'progress', JSON.stringify(gameState.progress));
+            }
+
+            /** Merender semua elemen UI sesuai dengan gameState saat ini. */
+            function renderGameUI() {
+                // Update Progress Panel
+                const currentLevelData = LEVELS[gameState.profile.currentLevel];
+                DOM.levelDisplay.textContent = `${gameState.profile.currentLevel + 1} (${currentLevelData.name})`;
+
+                const xpPercent = (gameState.profile.totalXP % XP_PER_LEVEL) / XP_PER_LEVEL * 100;
+                DOM.xpBar.style.width = `${xpPercent}%`;
+                DOM.xpValue.textContent = `${gameState.profile.totalXP % XP_PER_LEVEL} / ${XP_PER_LEVEL} XP`;
+
+                DOM.livesDisplay.textContent = '❤️'.repeat(gameState.profile.lives);
+                DOM.crystalDisplay.textContent = gameState.profile.crystals;
+
+                // Update Question Counter
+                const totalQ = gameState.progress.isBossFight ? 5 : QUESTION_SET_SIZE;
+                const currentQ = gameState.progress.currentQuestionIndex + 1;
+                DOM.questionCounter.textContent = `Soal ${currentQ} dari ${totalQ}`;
+
+                // Update Monster Panel
+                DOM.monsterEmoji.textContent = currentLevelData.emoji;
+                DOM.monsterName.textContent = currentLevelData.monster;
+                
+                // Update Check Button state
+                DOM.checkBtn.disabled = true;
+
+                // Update Hint/Fact Buttons
+                DOM.hintBtn.disabled = (gameState.profile.crystals < 1);
+                DOM.factBtn.disabled = (gameState.profile.crystals < 1);
+            }
+
+            /**
+             * Mempersiapkan antrian soal untuk level baru atau sesi baru.
+             * @param {number} levelIndex - Indeks level yang akan disiapkan.
+             * @param {string} type - 'new' untuk sesi normal, 'boss' untuk lawan monster, 'remedial' untuk soal salah.
+             */
+            function prepareQuestionQueue(levelIndex, type = 'new') {
+                const currentTopic = LEVELS[levelIndex].name;
+                
+                let sourceQuestions;
+                if (type === 'new') {
+                    // Ambil 10 soal dari topik level saat ini
+                    sourceQuestions = QUESTION_BANK.filter(q => q.topic === currentTopic);
+                    // Shuffle dan ambil 10
+                    sourceQuestions = shuffleArray(sourceQuestions).slice(0, QUESTION_SET_SIZE);
+                } else if (type === 'boss') {
+                    // Ambil 5 soal Campuran (C_) dan 5 soal dari topik level saat ini
+                    const bossQuestions = QUESTION_BANK.filter(q => q.topic === 'Campuran');
+                    const levelQuestions = QUESTION_BANK.filter(q => q.topic === currentTopic);
+                    sourceQuestions = shuffleArray(bossQuestions).slice(0, 5)
+                        .concat(shuffleArray(levelQuestions).slice(0, 5));
+                    sourceQuestions = shuffleArray(sourceQuestions).slice(0, QUESTION_SET_SIZE);
+                    gameState.progress.isBossFight = true;
+                } else if (type === 'remedial') {
+                    // Ambil 5 soal dari konsep yang paling sering salah
+                    const topErrors = Object.keys(gameState.progress.errorLog).sort((a, b) => {
+                        return gameState.progress.errorLog[b] - gameState.progress.errorLog[a];
+                    });
+                    
+                    sourceQuestions = [];
+                    // Ambil 5 soal dari topik yang paling banyak salah
+                    for (let i = 0; i < Math.min(topErrors.length, 5); i++) {
+                        const topic = topErrors[i];
+                        const remedialQ = QUESTION_BANK.filter(q => q.topic === topic);
+                        sourceQuestions = sourceQuestions.concat(shuffleArray(remedialQ).slice(0, 1)); // 1 soal per topik
+                    }
+                    if (sourceQuestions.length < 5) {
+                        // Tambahkan soal dari level saat ini jika remedial kurang dari 5
+                        const levelQ = QUESTION_BANK.filter(q => q.topic === currentTopic);
+                        sourceQuestions = sourceQuestions.concat(shuffleArray(levelQ).slice(0, 5 - sourceQuestions.length));
+                    }
+                    sourceQuestions = shuffleArray(sourceQuestions); // Shuffle hasil akhir
+                    gameState.progress.isBossFight = false; // Remedial bukan boss fight
+                }
+
+                gameState.progress.questionQueue = sourceQuestions;
+                gameState.progress.currentQuestionIndex = 0;
+                gameState.progress.totalCorrect = 0;
+                gameState.progress.totalAnswered = 0;
+                
+                if (gameState.progress.questionQueue.length === 0) {
+                    // Safety Fallback jika bank soal habis
+                    DOM.questionText.textContent = "Soal habis! Selamat, Anda sudah menguasai materi! Silakan Reset Progres.";
+                    DOM.checkBtn.disabled = true;
+                    return false;
+                }
+
+                return true;
+            }
+
+            /** Mempersiapkan level, memuat bank soal, dan merender soal pertama. */
+            function prepareLevel(levelIndex) {
+                if (levelIndex >= LEVELS.length) {
+                    // Game Selesai
+                    DOM.questionText.innerHTML = `<strong>🎉 SELAMAT! Anda telah menyelesaikan semua Level BTQ!</strong>`;
+                    DOM.answerInputArea.innerHTML = `<p class="text-center">Anda adalah **${gameState.profile.characterName}** yang Hebat! Lanjutkan belajar Al-Qur'an dan jangan pernah berhenti membaca! 📖</p>`;
+                    DOM.checkBtn.style.display = 'none';
+                    DOM.hintBtn.style.display = 'none';
+                    DOM.factBtn.style.display = 'none';
+                    DOM.monsterPanel.style.display = 'none';
+                    return;
+                }
+                
+                gameState.progress.isBossFight = false;
+                DOM.monsterPanel.style.display = 'none';
+                DOM.checkBtn.style.display = 'block';
+                DOM.hintBtn.style.display = 'block';
+                DOM.factBtn.style.display = 'block';
+                DOM.fightMonsterBtn.style.display = 'none';
+                DOM.remedialBtn.style.display = 'none';
+                
+                if (prepareQuestionQueue(levelIndex, 'new')) {
+                    renderQuestion();
+                }
+            }
+            
+            /** Merender soal saat ini ke DOM. */
+            function renderQuestion() {
+                const q = gameState.progress.questionQueue[gameState.progress.currentQuestionIndex];
+                if (!q) {
+                    // Sesi Soal Selesai, siapkan lawan Monster
+                    showFeedback('Selesai!', 'Anda telah menyelesaikan set soal! Mari hadapi **Monster Soal** level ini!', 'check');
+                    prepareMonsterFight();
+                    return;
+                }
+                
+                currentQuestion = q;
+                currentAnswer = null; // Reset jawaban
+
+                // 1. Update UI Stat
+                renderGameUI();
+                
+                // 2. Clear Area
+                DOM.answerInputArea.innerHTML = '';
+                DOM.questionText.innerHTML = q.question;
+                showFeedback('Soal Baru!', 'Ayo Fokus! Jawab dengan benar untuk Kombo Bonus! ✨', 'info');
+
+                // 3. Render Input Jawaban
+                if (q.type === 'pg') {
+                    renderMultipleChoice(q);
+                } else if (q.type === 'fill') {
+                    renderFillInTheBlank(q);
+                } else if (q.type === 'match') {
+                    renderMatching(q);
+                }
+                
+                // Set default focus untuk keyboard navigation
+                DOM.checkBtn.disabled = true;
+                if (q.type === 'fill') {
+                    document.getElementById('short-answer-input').focus();
+                    DOM.checkBtn.disabled = false; // Isi singkat selalu bisa dicek
+                }
+                
+                saveState();
+            }
+
+            /** Fungsi render untuk Pilihan Ganda (PG). */
+            function renderMultipleChoice(q) {
+                const container = document.createElement('div');
+                container.className = 'options-container';
+                container.setAttribute('role', 'radiogroup');
+                container.setAttribute('aria-label', 'Pilihan Jawaban');
+
+                q.options.forEach((option, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-button';
+                    btn.textContent = option;
+                    btn.dataset.option = option;
+                    btn.setAttribute('role', 'radio');
+                    btn.setAttribute('aria-checked', 'false');
+                    btn.tabIndex = 0; // Membuat tombol fokusable
+
+                    btn.addEventListener('click', () => {
+                        // Deselect semua
+                        container.querySelectorAll('.option-button').forEach(b => {
+                            b.dataset.selected = 'false';
+                            b.setAttribute('aria-checked', 'false');
+                        });
+                        // Select yang diklik
+                        btn.dataset.selected = 'true';
+                        btn.setAttribute('aria-checked', 'true');
+                        currentAnswer = option;
+                        DOM.checkBtn.disabled = false;
+                    });
+                    container.appendChild(btn);
+                });
+                DOM.answerInputArea.appendChild(container);
+            }
+
+            /** Fungsi render untuk Isian Singkat (Fill). */
+            function renderFillInTheBlank(q) {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.id = 'short-answer-input';
+                input.placeholder = 'Ketik jawaban di sini...';
+                input.setAttribute('aria-label', 'Jawaban Isian Singkat');
+                input.addEventListener('input', () => {
+                    DOM.checkBtn.disabled = input.value.trim().length === 0;
+                });
+                DOM.answerInputArea.appendChild(input);
+            }
+
+            /** Fungsi render untuk Mencocokkan (Matching). */
+            function renderMatching(q) {
+                const container = document.createElement('div');
+                container.className = 'matching-container';
+                container.dataset.matchLeft = null;
+                container.dataset.matchRight = null;
+                
+                const pairs = Object.entries(q.answer);
+                const leftOptions = shuffleArray(pairs.map(p => p[0]));
+                const rightOptions = shuffleArray(pairs.map(p => p[1]));
+
+                // State lokal untuk pencocokan
+                const matchState = { left: null, right: null, matches: {} };
+                currentAnswer = matchState.matches;
+
+                function checkMatchingCompletion() {
+                    const totalMatches = Object.keys(q.answer).length;
+                    const madeMatches = Object.keys(matchState.matches).length;
+                    // Cek jika semua pasangan sudah dicocokkan
+                    DOM.checkBtn.disabled = madeMatches < totalMatches;
+                }
+                
+                function handleMatchClick(element, isLeft) {
+                    const sideKey = isLeft ? 'left' : 'right';
+                    const oppositeKey = isLeft ? 'right' : 'left';
+                    const oppositeContainer = isLeft ? container.dataset.matchRight : container.dataset.matchLeft;
+
+                    // Deselect yang sudah ada di sisi ini
+                    if (matchState[sideKey]) {
+                        document.querySelector(`[data-match-id="${matchState[sideKey]}"]`).dataset.selected = 'false';
+                    }
+                    
+                    // Set pilihan baru
+                    matchState[sideKey] = element.dataset.matchId;
+                    element.dataset.selected = 'true';
+                    
+                    // Cek pasangan
+                    if (matchState.left && matchState.right) {
+                        const leftId = matchState.left;
+                        const rightId = matchState.right;
+                        const leftText = document.querySelector(`.matching-left[data-match-id="${leftId}"]`).textContent.trim();
+                        const rightText = document.querySelector(`.matching-right[data-match-id="${rightId}"]`).textContent.trim();
+                        
+                        // Cek apakah match benar berdasarkan kunci (q.answer)
+                        if (q.answer[leftText] === rightText) {
+                            matchState.matches[leftText] = rightText;
+                            
+                            // Nonaktifkan dan beri warna sukses
+                            document.querySelector(`.matching-left[data-match-id="${leftId}"]`).disabled = true;
+                            document.querySelector(`.matching-right[data-match-id="${rightId}"]`).disabled = true;
+                            document.querySelector(`.matching-left[data-match-id="${leftId}"]`).style.backgroundColor = '#ccffcc';
+                            document.querySelector(`.matching-right[data-match-id="${rightId}"]`).style.backgroundColor = '#ccffcc';
+                            
+                            // Reset state pilihan
+                            matchState.left = null;
+                            matchState.right = null;
+                            
+                            checkMatchingCompletion();
+                        } else {
+                            // Match salah, reset setelah jeda singkat
+                            document.querySelector(`.matching-left[data-match-id="${leftId}"]`).style.backgroundColor = '#ffcccc';
+                            document.querySelector(`.matching-right[data-match-id="${rightId}"]`).style.backgroundColor = '#ffcccc';
+                            
+                            showFeedback('Ups!', 'Pasangan salah! Coba lagi.', 'error');
+                            
+                            setTimeout(() => {
+                                document.querySelector(`.matching-left[data-match-id="${leftId}"]`).style.backgroundColor = '';
+                                document.querySelector(`.matching-right[data-match-id="${rightId}"]`).style.backgroundColor = '';
+                                document.querySelector(`.matching-left[data-match-id="${leftId}"]`).dataset.selected = 'false';
+                                document.querySelector(`.matching-right[data-match-id="${rightId}"]`).dataset.selected = 'false';
+                                matchState.left = null;
+                                matchState.right = null;
+                                showFeedback('Coba Lagi!', 'Pilih pasangan yang benar.', 'info');
+                            }, 500);
+                        }
+                    }
+                }
+
+                leftOptions.forEach((text, index) => {
+                    const pairContainer = document.createElement('div');
+                    pairContainer.className = 'matching-pair';
+                    
+                    const leftBtn = document.createElement('button');
+                    leftBtn.className = 'matching-left';
+                    leftBtn.textContent = text;
+                    leftBtn.dataset.matchId = `L${index}`;
+                    leftBtn.addEventListener('click', () => handleMatchClick(leftBtn, true));
+
+                    const rightBtn = document.createElement('button');
+                    rightBtn.className = 'matching-right';
+                    rightBtn.textContent = rightOptions[index]; // Ambil dari array rightOptions
+                    rightBtn.dataset.matchId = `R${index}`;
+                    rightBtn.addEventListener('click', () => handleMatchClick(rightBtn, false));
+
+                    pairContainer.appendChild(leftBtn);
+                    pairContainer.appendChild(rightBtn);
+                    container.appendChild(pairContainer);
+                });
+                
+                DOM.answerInputArea.appendChild(container);
+            }
+            
+            /** Memeriksa jawaban yang dimasukkan pengguna. */
+            function checkAnswer() {
+                DOM.checkBtn.disabled = true; // Nonaktifkan saat proses cek
+
+                let isCorrect = false;
+                const q = currentQuestion;
+
+                if (q.type === 'pg') {
+                    isCorrect = currentAnswer === q.answer;
+                    
+                } else if (q.type === 'fill') {
+                    const userAnswer = document.getElementById('short-answer-input').value.trim().toLowerCase();
+                    const correctAnswer = q.answer.toLowerCase();
+                    // Cek jika jawaban sama atau mirip (mengandung kata kunci)
+                    isCorrect = userAnswer === correctAnswer || correctAnswer.includes(userAnswer);
+                    
+                } else if (q.type === 'match') {
+                    const userMatches = currentAnswer;
+                    const correctMatches = q.answer;
+                    
+                    // Mencocokkan yang dilakukan di fungsi renderMatching sudah menjamin kebenaran
+                    // Cek hanya apakah semua sudah dicocokkan
+                    const totalCorrectMatches = Object.keys(userMatches).filter(key => userMatches[key] === correctMatches[key]).length;
+                    isCorrect = totalCorrectMatches === Object.keys(correctMatches).length;
+                }
+                
+                // Proses Hasil
+                if (isCorrect) {
+                    processCorrectAnswer(q);
+                } else {
+                    processIncorrectAnswer(q);
+                }
+                
+                gameState.progress.totalAnswered++;
+                
+                // Lanjut ke soal berikutnya setelah jeda singkat
+                setTimeout(() => {
+                    gameState.progress.currentQuestionIndex++;
+                    renderQuestion();
+                }, 1000);
+                
+                saveState();
+            }
+
+            /** Memberi umpan balik visual dan tekstual. */
+            function showFeedback(title, message, type = 'info') {
+                DOM.feedbackTitle.textContent = title;
+                DOM.feedbackMessage.textContent = message;
+                
+                // Clear Box
+                DOM.commonErrorBox.style.display = 'none';
+                DOM.factBox.style.display = 'none';
+                
+                if (type === 'success') {
+                    DOM.feedbackTitle.className = 'correct-feedback';
+                    DOM.feedbackTitle.innerHTML = `✅ ${title}`;
+                } else if (type === 'error') {
+                    DOM.feedbackTitle.className = 'incorrect-feedback';
+                    DOM.feedbackTitle.innerHTML = `❌ ${title}`;
+                } else {
+                    DOM.feedbackTitle.className = '';
+                    DOM.feedbackTitle.innerHTML = `⭐ ${title}`;
+                }
+                
+                // ARIA Live update
+                document.getElementById('aria-feedback').textContent = `${title}. ${message}`;
+            }
+
+            /** Proses Jawaban Benar. */
+            function processCorrectAnswer(q) {
+                gameState.profile.currentCombo++;
+                gameState.progress.totalCorrect++;
+                
+                const baseXP = XP_PER_QUESTION;
+                const comboBonus = gameState.profile.currentCombo * COMBO_XP_BONUS;
+                const totalXP = baseXP + comboBonus;
+
+                gameState.profile.totalXP += totalXP;
+                gameState.profile.crystals += 1;
+                
+                // Level Up Check
+                if (gameState.profile.totalXP >= XP_PER_LEVEL * (gameState.profile.currentLevel + 1)) {
+                    levelUp();
+                }
+
+                showFeedback('BENAR! Tepat Sekali! 💯',
+                    `Anda mendapatkan ${baseXP} XP + ${comboBonus} XP Kombo! (Total ${totalXP} XP). Kristal Energi 💎 bertambah 1!`, 
+                    'success');
+            }
+
+            /** Proses Jawaban Salah. */
+            function processIncorrectAnswer(q) {
+                gameState.profile.currentCombo = 0; // Reset kombo
+                gameState.profile.lives--;
+                
+                showFeedback('SALAH! Sayang sekali. 😔',
+                    `Jawaban yang benar adalah **${q.answer}**. Nyawa ❤️ berkurang 1.`, 
+                    'error');
+                
+                // Log kesalahan untuk remedial
+                const errorTopic = q.topic;
+                gameState.progress.errorLog[errorTopic] = (gameState.progress.errorLog[errorTopic] || 0) + 1;
+                
+                // Tampilkan Kesalahan Umum
+                if (COMMON_ERRORS[errorTopic]) {
+                    DOM.commonErrorBox.style.display = 'block';
+                    DOM.commonErrorText.textContent = COMMON_ERRORS[errorTopic];
+                }
+
+                // Game Over Check
+                if (gameState.profile.lives <= 0) {
+                    gameOver();
+                }
+            }
+
+            /** Proses Naik Level. */
+            function levelUp() {
+                const nextLevelIndex = gameState.profile.currentLevel + 1;
+                if (nextLevelIndex < LEVELS.length) {
+                    gameState.profile.currentLevel = nextLevelIndex;
+                    gameState.profile.lives = MAX_LIVES; // Nyawa penuh saat naik level
+                    
+                    showFeedback('LEVEL UP! ⏫',
+                        `Selamat, Anda naik ke **Level ${nextLevelIndex + 1} (${LEVELS[nextLevelIndex].name})**! Nyawa dipulihkan!`,
+                        'success');
+                    
+                    // Simpan dan render
+                    saveState();
+                    renderGameUI();
+                } else {
+                    // Game Selesai
+                    showFeedback('JUARA ARENA! 🏆',
+                        'Anda telah menguasai semua Hukum Bacaan Tanwin! Terima kasih sudah bermain!',
+                        'success');
+                    saveState();
+                }
+            }
+            
+            /** Proses Kalah (Game Over). */
+            function gameOver() {
+                showFeedback('GAMBARAN! 💀',
+                    'Nyawa Anda habis! Anda perlu latihan lagi. Silakan coba sesi remedial untuk konsep yang sering salah.', 
+                    'error');
+                
+                // Tampilkan Remedial Button
+                DOM.checkBtn.style.display = 'none';
+                DOM.hintBtn.style.display = 'none';
+                DOM.factBtn.style.display = 'none';
+                DOM.remedialBtn.style.display = 'block';
+                DOM.questionText.textContent = "Anda kalah. Pilih Remedial untuk latihan kembali pada konsep yang sering salah.";
+                DOM.answerInputArea.innerHTML = '';
+            }
+            
+            /** Mempersiapkan tampilan Lawan Monster. */
+            function prepareMonsterFight() {
+                DOM.monsterPanel.style.display = 'flex';
+                DOM.checkBtn.style.display = 'none';
+                DOM.hintBtn.style.display = 'none';
+                DOM.factBtn.style.display = 'none';
+                DOM.fightMonsterBtn.style.display = 'block';
+                
+                const accuracy = gameState.progress.totalCorrect / gameState.progress.totalAnswered;
+                const requiredAcc = LEVELS[gameState.profile.currentLevel].required_accuracy;
+                
+                DOM.monsterStatus.innerHTML = `Akurasi Anda: **${(accuracy * 100).toFixed(0)}%**. Target: **${(requiredAcc * 100).toFixed(0)}%**.`;
+                
+                if (accuracy >= requiredAcc) {
+                    DOM.monsterStatus.innerHTML += `<br>Anda Siap! Tekan tombol untuk melawan **${LEVELS[gameState.profile.currentLevel].monster}**!`;
+                    DOM.fightMonsterBtn.disabled = false;
+                } else {
+                    DOM.monsterStatus.innerHTML += `<br>Akurasi belum mencapai target. Anda perlu latihan lagi sebelum melawan monster! Tekan **Remedial**!`;
+                    DOM.fightMonsterBtn.disabled = true;
+                    DOM.remedialBtn.style.display = 'block';
+                }
+                
+                saveState();
+            }
+
+            /** Memulai sesi lawan monster (Boss Fight). */
+            function startBossFight() {
+                if (prepareQuestionQueue(gameState.profile.currentLevel, 'boss')) {
+                    showFeedback('PERTEMPURAN DIMULAI!', `Lawan ${LEVELS[gameState.profile.currentLevel].monster} dalam 10 soal. Gagal = Remedial!`, 'error');
+                    DOM.monsterPanel.style.display = 'none';
+                    DOM.checkBtn.style.display = 'block';
+                    DOM.hintBtn.style.display = 'block';
+                    DOM.factBtn.style.display = 'block';
+                    renderQuestion();
+                }
+            }
+
+            /** Memulai sesi remedial. */
+            function startRemedial() {
+                if (prepareQuestionQueue(gameState.profile.currentLevel, 'remedial')) {
+                    showFeedback('Sesi Remedial!', 'Fokus pada konsep yang sering salah. Kuasai materinya!', 'info');
+                    DOM.monsterPanel.style.display = 'none';
+                    DOM.checkBtn.style.display = 'block';
+                    DOM.hintBtn.style.display = 'block';
+                    DOM.factBtn.style.display = 'block';
+                    DOM.remedialBtn.style.display = 'none'; // Sembunyikan saat sesi remedial
+                    renderQuestion();
+                }
+            }
+            
+            /** Menangani hasil akhir Boss Fight. */
+            function handleBossFightResult() {
+                const totalQ = gameState.progress.totalAnswered;
+                const correctQ = gameState.progress.totalCorrect;
+                const accuracy = correctQ / totalQ;
+                
+                if (accuracy >= LEVELS[gameState.profile.currentLevel].required_accuracy) {
+                    // Menang!
+                    showFeedback('MENANG! LEVEL SELESAI!',
+                        `Anda mengalahkan ${LEVELS[gameState.profile.currentLevel].monster}! Anda akan naik Level!`,
+                        'success');
+                    levelUp();
+                    prepareLevel(gameState.profile.currentLevel); // Mulai level berikutnya
+                } else {
+                    // Kalah
+                    showFeedback('KALAH! PERLU REMEDIAL!',
+                        `Anda gagal mengalahkan ${LEVELS[gameState.profile.currentLevel].monster}. Coba remedial untuk meningkatkan akurasi!`,
+                        'error');
+                    DOM.remedialBtn.style.display = 'block';
+                }
+                gameState.progress.isBossFight = false;
+                saveState();
+            }
+
+            /** Menampilkan petunjuk soal. */
+            function giveHint() {
+                if (gameState.profile.crystals < 1) {
+                    showFeedback('Gagal!', 'Kristal Energi 💎 Anda tidak cukup.', 'error');
+                    return;
+                }
+                gameState.profile.crystals--;
+                renderGameUI();
+                showFeedback('💡 PETUNJUK', currentQuestion.hint, 'info');
+                saveState();
+            }
+
+            /** Menampilkan fakta keren terkait soal. */
+            function showFact() {
+                if (gameState.profile.crystals < 1) {
+                    showFeedback('Gagal!', 'Kristal Energi 💎 Anda tidak cukup.', 'error');
+                    return;
+                }
+                gameState.profile.crystals--;
+                renderGameUI();
+                
+                DOM.factBox.style.display = 'block';
+                DOM.factText.textContent = currentQuestion.fact;
+                
+                showFeedback('✨ FAKTA KEREN', 'Fakta Keren sudah ditampilkan di bawah. Gunakan untuk memperluas wawasan Anda!', 'info');
+                saveState();
+            }
+
+            // --- FUNGSI BANTUAN ---
+
+            /** Mengacak array (Fisher-Yates Shuffle). */
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+
+            /** Fungsi untuk mereset progres. */
+            function resetGame() {
+                if (confirm('Apakah Anda yakin ingin mereset semua progres? Semua XP dan level akan hilang.')) {
+                    localStorage.removeItem(STORAGE_PREFIX + 'profile');
+                    localStorage.removeItem(STORAGE_PREFIX + 'progress');
+                    window.location.reload();
+                }
+            }
+            
+            /** Fungsi untuk merender Lembar Guru. */
+            function renderTeacherSheet() {
+                const totalTimeSeconds = Math.floor((Date.now() - gameState.progress.startTime) / 1000);
+                const hours = Math.floor(totalTimeSeconds / 3600);
+                const minutes = Math.floor((totalTimeSeconds % 3600) / 60);
+                
+                DOM.statTime.textContent = `${hours} jam ${minutes} menit`;
+                DOM.statLevel.textContent = `${gameState.profile.currentLevel + 1} (${LEVELS[gameState.profile.currentLevel].name})`;
+                
+                const accuracy = gameState.progress.totalAnswered > 0 ? (gameState.progress.totalCorrect / gameState.progress.totalAnswered * 100).toFixed(1) : 0;
+                DOM.statAccuracy.textContent = `${accuracy}% (${gameState.progress.totalCorrect} / ${gameState.progress.totalAnswered})`;
+
+                DOM.statCombo.textContent = gameState.profile.currentCombo;
+                
+                // Frequent Errors
+                const errorKeys = Object.keys(gameState.progress.errorLog).filter(key => gameState.progress.errorLog[key] > 1);
+                
+                DOM.frequentErrors.innerHTML = '';
+                if (errorKeys.length === 0) {
+                    DOM.frequentErrors.innerHTML = '<li>Belum ada konsep yang sering salah (kesalahan > 1x). Bagus!</li>';
+                } else {
+                    errorKeys.sort((a, b) => gameState.progress.errorLog[b] - gameState.progress.errorLog[a]).forEach(key => {
+                        DOM.frequentErrors.innerHTML += `<li>**${key}**: Salah ${gameState.progress.errorLog[key]} kali.</li>`;
+                    });
+                }
+            }
+
+            /** Fungsi untuk ekspor data JSON. */
+            function exportJson() {
+                const data = {
+                    profile: gameState.profile,
+                    progress: gameState.progress,
+                    summary: {
+                        accuracy: gameState.progress.totalAnswered > 0 ? (gameState.progress.totalCorrect / gameState.progress.totalAnswered * 100).toFixed(1) + '%' : '0%',
+                        level: LEVELS[gameState.profile.currentLevel].name,
+                        frequentErrors: gameState.progress.errorLog
+                    }
+                };
+                const json = JSON.stringify(data, null, 2);
+                const blob = new Blob([json], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `arena_btq_rekap_${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            // --- INIT & BINDING EVENTS ---
+            
+            function bindEvents() {
+                // Modal Close Buttons
+                document.querySelectorAll('.modal-close-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.target.closest('.modal').style.display = 'none';
+                    });
+                });
+                
+                // Character Selection
+                document.querySelectorAll('.char-option').forEach(option => {
+                    option.addEventListener('click', () => {
+                        document.querySelectorAll('.char-option').forEach(o => o.classList.remove('selected'));
+                        option.classList.add('selected');
+                        document.getElementById('selected-character').value = option.dataset.charId;
+                        DOM.startBtn.disabled = false;
+                    });
+                });
+                
+                // Start Button
+                DOM.startBtn.addEventListener('click', () => {
+                    const charId = document.getElementById('selected-character').value;
+                    if (!charId) return;
+
+                    gameState.profile.characterId = charId;
+                    gameState.profile.characterName = CHARACTERS[charId].name;
+                    DOM.onboardingModal.style.display = 'none';
+                    
+                    renderGameUI();
+                    prepareLevel(gameState.profile.currentLevel);
+                });
+                
+                // Main Game Buttons
+                DOM.checkBtn.addEventListener('click', checkAnswer);
+                DOM.hintBtn.addEventListener('click', giveHint);
+                DOM.factBtn.addEventListener('click', showFact);
+                
+                // Header Buttons
+                DOM.helpBtn.addEventListener('click', () => { DOM.helpModal.style.display = 'flex'; });
+                DOM.resetBtn.addEventListener('click', resetGame);
+                DOM.teacherSheetToggleBtn.addEventListener('click', () => { 
+                    renderTeacherSheet(); // Update data sebelum tampil
+                    DOM.teacherSheetModal.style.display = 'flex'; 
+                });
+                DOM.exportJsonBtn.addEventListener('click', exportJson);
+                
+                // Monster Buttons
+                DOM.fightMonsterBtn.addEventListener('click', startBossFight);
+                DOM.remedialBtn.addEventListener('click', startRemedial);
+            }
+
+            // --- INICIALISASI ---
+            function init() {
+                bindEvents();
+                // Jika loadState berhasil memuat progres, maka game langsung dimulai
+                if (loadState()) {
+                    // Jika loadState tidak mengembalikan true (berarti belum ada progres/karakter), 
+                    // maka modal onboarding sudah tampil dan menunggu pilihan karakter.
+                }
+            }
+
+            // Jalankan inisialisasi saat DOM selesai dimuat
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
